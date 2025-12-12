@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Global animated background */
+.global-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.global-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/purplewave.gif');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(20px);
+  transform: scale(1.1);
+}
+
+.global-bg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 10, 10, 0.7);
+}
+
+/* Remove glow/shadow from RainbowKit ConnectButton */
+[data-rk] button,
+[data-rk] button * {
+  box-shadow: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+
+[data-rk] button:hover,
+[data-rk] button:hover * {
+  box-shadow: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+
+[data-rk] button:focus,
+[data-rk] button:focus * {
+  box-shadow: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+  outline: 2px solid rgba(255, 255, 255, 0.2);
+  outline-offset: 2px;
+}
+
+/* Remove any glowing effects from RainbowKit modal/dropdown */
+[data-rk] div {
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+@keyframes floatSlow {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+.hero-gif-float {
+  animation: floatSlow 8s ease-in-out infinite;
+
+/* Custom styling for Connect Wallet button in navbar */
+.connect-wallet-btn {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Only override background and border - keep everything else default */
+.connect-wallet-btn button {
+  background-color: #1a1a1e !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+.connect-wallet-btn button:hover {
+  background-color: #252529 !important;
+}
+
+/* Connect Wallet button (before connected) - Blue */
+.connect-wallet-btn button[data-testid="rk-connect-button"] {
+  background-color: #3b82f6 !important;
+  border: none !important;
+}
+
+.connect-wallet-btn button[data-testid="rk-connect-button"]:hover {
+  background-color: #2563eb !important;
+
+}
+}
